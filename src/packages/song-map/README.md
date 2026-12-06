@@ -54,7 +54,6 @@ Within each stage, every problem is reported, not just the first.
 - word offsets fall inside the line, words don't overlap, and each `surface`
   equals `text.slice(start, end)`
 
-
 ## Proposed SRS-aligned authoring format (v2)
 
 The PoC's `1.x` map format above is still used by the Android demonstration.

@@ -15,7 +15,7 @@ export type {
   ExportRecordV2,
 } from './types-v2';
 export { validateSongMapV2Structure } from './validate-v2';
-export type { V2StructureResult } from './validate-v2';
+export type { V2Result } from './validate-v2';
 export { migratePoCMapToV2 } from './migrate-v1';
 export type { V2MigrationDetails } from './migrate-v1';
 export { default as songMapV2Schema } from '../schema/song-map-v2.schema.json';

@@ -73,8 +73,8 @@ export function migratePoCMapToV2(source: SongMap, details: V2MigrationDetails):
       translatedText: line.translation ?? '',
       words: (line.words ?? []).map((word) => ({
         text: word.surface,
-        reading: word.reading,
-        transliteration: word.romaji,
+        ...(word.reading === undefined ? {} : { reading: word.reading }),
+        ...(word.romaji === undefined ? {} : { transliteration: word.romaji }),
         translation: word.gloss ?? '',
         verified: false,
         startOffset: word.start,

@@ -5,12 +5,7 @@
   "description": "SRS-shaped lesson map in seconds. The v1 PoC map remains supported separately.",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "schemaVersion",
-    "metadata",
-    "lines",
-    "annotations"
-  ],
+  "required": ["schemaVersion", "metadata", "lines", "annotations"],
   "properties": {
     "schemaVersion": {
       "type": "string",
@@ -37,11 +32,7 @@
     "credit": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "origin",
-        "licenceType",
-        "rightsHolder"
-      ],
+      "required": ["origin", "licenceType", "rightsHolder"],
       "properties": {
         "origin": {
           "type": "string",
@@ -60,11 +51,7 @@
     "exportEntry": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "date",
-        "creator",
-        "mapVersion"
-      ],
+      "required": ["date", "creator", "mapVersion"],
       "properties": {
         "date": {
           "type": "string",
@@ -135,10 +122,7 @@
         "source": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "audio",
-            "lyrics"
-          ],
+          "required": ["audio", "lyrics"],
           "properties": {
             "audio": {
               "$ref": "#/$defs/credit"
@@ -162,14 +146,7 @@
     "line": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "lineId",
-        "startTime",
-        "endTime",
-        "rawText",
-        "translatedText",
-        "words"
-      ],
+      "required": ["lineId", "startTime", "endTime", "rawText", "translatedText", "words"],
       "properties": {
         "lineId": {
           "type": "string",
@@ -201,11 +178,7 @@
     "word": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "text",
-        "translation",
-        "verified"
-      ],
+      "required": ["text", "translation", "verified"],
       "properties": {
         "text": {
           "type": "string",
@@ -241,26 +214,16 @@
         }
       },
       "dependentRequired": {
-        "startTime": [
-          "endTime"
-        ],
-        "endTime": [
-          "startTime"
-        ],
-        "startOffset": [
-          "endOffset"
-        ],
-        "endOffset": [
-          "startOffset"
-        ]
+        "startTime": ["endTime"],
+        "endTime": ["startTime"],
+        "startOffset": ["endOffset"],
+        "endOffset": ["startOffset"]
       }
     },
     "annotationTarget": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "lineId"
-      ],
+      "required": ["lineId"],
       "properties": {
         "lineId": {
           "type": "string",
@@ -276,24 +239,14 @@
         }
       },
       "dependentRequired": {
-        "wordStart": [
-          "wordEnd"
-        ],
-        "wordEnd": [
-          "wordStart"
-        ]
+        "wordStart": ["wordEnd"],
+        "wordEnd": ["wordStart"]
       }
     },
     "annotation": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "target",
-        "translation",
-        "note",
-        "author",
-        "reviewedBy"
-      ],
+      "required": ["target", "translation", "note", "author", "reviewedBy"],
       "properties": {
         "target": {
           "$ref": "#/$defs/annotationTarget"

@@ -13,8 +13,8 @@ function legacyMap(): SongMap {
   return JSON.parse(readFileSync(fixture, 'utf8')) as SongMap;
 }
 
-function editableDraft() {
-  return migratePoCMapToV2(legacyMap(), {
+function editableDraft(input: SongMap = legacyMap()) {
+  return migratePoCMapToV2(input, {
     difficulty: 'beginner',
     explicit: false,
     // Test-only measurement supplied by the caller, not inferred by migration.
@@ -34,7 +34,7 @@ describe('SRS-shaped song-map v2', () => {
   it('migrates millisecond timing into seconds without changing the source', () => {
     const v1 = legacyMap();
     const before = JSON.stringify(v1);
-    const draft = editableDraft();
+    const draft = editableDraft(v1);
 
     expect(validateSongMapV2Structure(draft).ok).toBe(true);
     expect(draft.schemaVersion).toBe('2.0.0');

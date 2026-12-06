@@ -4,9 +4,7 @@ import type { SongMapError } from './validate';
 import type { SongMapV2 } from './types-v2';
 
 /** Structural/schema checks only. SRS semantic rules V1-V8 belong to #58. */
-export type V2StructureResult =
-  | { ok: true; map: SongMapV2 }
-  | { ok: false; errors: SongMapError[] };
+export type V2Result = { ok: true; map: SongMapV2 } | { ok: false; errors: SongMapError[] };
 
 let checkSchema: ValidateFunction<SongMapV2> | undefined;
 
@@ -24,7 +22,7 @@ function asError(error: ErrorObject): SongMapError {
 }
 
 /** Never treats a 1.x PoC map as a valid v2 map. Use migration explicitly. */
-export function validateSongMapV2Structure(data: unknown): V2StructureResult {
+export function validateSongMapV2Structure(data: unknown): V2Result {
   const check = getSchema();
   if (!check(data)) {
     return { ok: false, errors: (check.errors ?? []).map(asError) };

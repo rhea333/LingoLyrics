@@ -46,9 +46,7 @@ describe('SRS-shaped song-map v2', () => {
 
   it('does not invent word verification or missing translations', () => {
     const v1 = legacyMap();
-    v1.lines[0]!.words = [
-      { start: 0, end: 2, surface: '今日', reading: 'きょう', gloss: 'today' },
-    ];
+    v1.lines[0]!.words = [{ start: 0, end: 2, surface: '今日', reading: 'きょう', gloss: 'today' }];
     const draft = migratePoCMapToV2(v1, {
       difficulty: 'beginner',
       explicit: false,

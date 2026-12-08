@@ -1,5 +1,5 @@
 import type { SongMap } from './types';
-import type { SongMapV2, SourceCreditV2 } from './types-v2';
+import type { SongMapV2 } from './types-v2';
 import { validateSongMap } from './validate';
 
 /** Information the v1 PoC map cannot provide. Must come from a creator. */
@@ -24,19 +24,20 @@ export function migratePoCMapToV2(source: SongMap, details: V2MigrationDetails):
   if (!checked.ok) throw new Error('Cannot migrate an invalid v1 song map');
 
   if (
+    !details ||
+    typeof details.difficulty !== 'string' ||
     !details.difficulty.trim() ||
+    typeof details.explicit !== 'boolean' ||
+    typeof details.lyricsRightsHolder !== 'string' ||
     !details.lyricsRightsHolder.trim() ||
+    typeof details.audioRightsHolder !== 'string' ||
     !details.audioRightsHolder.trim() ||
     !Number.isFinite(details.loudnessLufs)
   ) {
-    throw new Error('Migration needs real difficulty, rights-holder, and measured loudness values');
+    throw new Error(
+      'Migration needs a difficulty, explicit-content flag, rights holders, and finite measured loudness',
+    );
   }
-
-  const sourceCredit = (
-    origin: string,
-    licenceType: string,
-    rightsHolder: string,
-  ): SourceCreditV2 => ({ origin, licenceType, rightsHolder });
 
   return {
     schemaVersion: '2.0.0',
@@ -51,16 +52,16 @@ export function migratePoCMapToV2(source: SongMap, details: V2MigrationDetails):
       audioDuration: source.audio.durationMs / 1000,
       loudness: details.loudnessLufs,
       source: {
-        lyrics: sourceCredit(
-          source.rights.lyrics.source,
-          source.rights.lyrics.license,
-          details.lyricsRightsHolder,
-        ),
-        audio: sourceCredit(
-          source.rights.audio.source,
-          source.rights.audio.license,
-          details.audioRightsHolder,
-        ),
+        lyrics: {
+          origin: source.rights.lyrics.source,
+          licenceType: source.rights.lyrics.license,
+          rightsHolder: details.lyricsRightsHolder,
+        },
+        audio: {
+          origin: source.rights.audio.source,
+          licenceType: source.rights.audio.license,
+          rightsHolder: details.audioRightsHolder,
+        },
       },
       published: false,
       exports: [],

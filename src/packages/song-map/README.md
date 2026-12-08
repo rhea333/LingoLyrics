@@ -73,13 +73,17 @@ It is intentionally **not** reinterpreted as the SRS format. The new
 Use `validateSongMapV2Structure(data)` for structural validation only.
 It does **not** certify SRS V1-V8 validity or publishability. Implementing those
 semantic rules belongs to [issue #58](https://github.com/rhea333/LingoLyrics/issues/58).
+Draft annotations must include `reviewedBy`, but may leave it empty while
+awaiting review. Publication requires a reviewer other than the author.
 
 Use `migratePoCMapToV2(v1, details)` when converting a PoC map to a
 **non-publishable draft**. The caller must supply difficulty, explicit-content
 status, measured loudness, and the two rights-holder names. Migration converts
 milliseconds to seconds and preserves known text and offsets, but never marks
 segmentation as verified or invents annotations and translations. The creator
-still needs to review the result.
+still needs to review the result. Invalid v1 maps, blank or non-string creator
+fields, a missing or non-boolean explicit flag, and non-finite loudness throw
+an error instead of producing a draft.
 
 ```ts
 import { migratePoCMapToV2, validateSongMapV2Structure } from '@lingolyrics/song-map';

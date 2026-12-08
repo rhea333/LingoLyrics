@@ -67,6 +67,7 @@ export interface SongAnnotationV2 {
   note: string;
   register?: string;
   author: string;
+  /** Empty while awaiting review; publication requires a different reviewer. */
   reviewedBy: string;
 }
 

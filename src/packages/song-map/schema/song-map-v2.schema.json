@@ -265,8 +265,8 @@
           "minLength": 1
         },
         "reviewedBy": {
-          "type": "string",
-          "minLength": 1
+          "description": "Empty while a draft awaits review. Publication requires a reviewer other than the author (IN5).",
+          "type": "string"
         }
       }
     }

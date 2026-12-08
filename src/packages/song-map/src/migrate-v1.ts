@@ -17,7 +17,7 @@ export interface V2MigrationDetails {
  * rights ownership, verified segmentation, or translations.
  *
  * The returned map has published=false and cannot be considered ready for
- * export until creator review and the full V1-V8 validator (#58).
+ * export until creator review and validateSongMapV2 with real audio-probe facts.
  */
 export function migratePoCMapToV2(source: SongMap, details: V2MigrationDetails): SongMapV2 {
   const checked = validateSongMap(source);

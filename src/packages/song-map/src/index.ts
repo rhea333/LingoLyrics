@@ -14,8 +14,23 @@ export type {
   SourceCreditV2,
   ExportRecordV2,
 } from './types-v2';
-export { validateSongMapV2Structure } from './validate-v2';
-export type { V2Result } from './validate-v2';
+export {
+  validateSongMapV2Structure,
+  validateSongMapV2,
+  AUDIO_DURATION_TOLERANCE_SECONDS,
+} from './validate-v2';
+export type {
+  V2Result,
+  V2ValidationOptions,
+  V2ValidationPolicy,
+  V2IOOptions,
+  SongMapAudioFacts,
+  SongMapV2Error,
+  SongMapV2Rule,
+} from './validation-v2-types';
+export { parseSongMapV2, serializeSongMapV2 } from './io-v2';
+export type { V2ExportResult } from './io-v2';
+export { MAX_SONG_MAP_BYTES, MAX_SONG_MAP_DEPTH } from './json-limits';
 export { migratePoCMapToV2 } from './migrate-v1';
 export type { V2MigrationDetails } from './migrate-v1';
 export { default as songMapV2Schema } from '../schema/song-map-v2.schema.json';

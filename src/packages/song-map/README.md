@@ -54,6 +54,55 @@ Within each stage, every problem is reported, not just the first.
 - word offsets fall inside the line, words don't overlap, and each `surface`
   equals `text.slice(start, end)`
 
+## Proposed SRS-aligned authoring format (v2)
+
+The PoC's `1.x` map format above is still used by the Android demonstration.
+It is intentionally **not** reinterpreted as the SRS format. The new
+[`song-map-v2.schema.json`](schema/song-map-v2.schema.json) and
+[`types-v2.ts`](src/types-v2.ts) describe the next authoring contract:
+
+- A `metadata` record with difficulty, explicit flag, seconds-based audio
+  duration, loudness in LUFS, source/licence/rights-holder details, publication
+  status, and export history.
+- `lines` with times in **seconds**, translations, and word records with
+  translation and a required `verified` flag.
+- Optional word audio times and UTF-16 character offsets as separate fields.
+- An `annotations` collection with targets, note and translation content,
+  author and reviewer information.
+
+Use `validateSongMapV2Structure(data)` for structural validation only.
+It does **not** certify SRS V1-V8 validity or publishability. Implementing those
+semantic rules belongs to [issue #58](https://github.com/rhea333/LingoLyrics/issues/58).
+Draft annotations must include `reviewedBy`, but may leave it empty while
+awaiting review. Publication requires a reviewer other than the author.
+
+Use `migratePoCMapToV2(v1, details)` when converting a PoC map to a
+**non-publishable draft**. The caller must supply difficulty, explicit-content
+status, measured loudness, and the two rights-holder names. Migration converts
+milliseconds to seconds and preserves known text and offsets, but never marks
+segmentation as verified or invents annotations and translations. The creator
+still needs to review the result. Invalid v1 maps, blank or non-string creator
+fields, a missing or non-boolean explicit flag, and non-finite loudness throw
+an error instead of producing a draft.
+
+```ts
+import { migratePoCMapToV2, validateSongMapV2Structure } from '@lingolyrics/song-map';
+
+const draft = migratePoCMapToV2(existingV1Map, {
+  difficulty: userProvidedDifficulty,
+  explicit: userProvidedExplicitFlag,
+  loudnessLufs: measuredLoudness,
+  lyricsRightsHolder: creditedLyricsHolder,
+  audioRightsHolder: creditedAudioHolder,
+});
+const structure = validateSongMapV2Structure(draft);
+```
+
+The `2.x` major version is **proposed, not yet supported by the learner**.
+Before switching consumers to it, the team must update the SRS supported-major
+decision, finish semantic validation, and integrate the new format into the
+editor and learner. This avoids silently breaking the existing PoC.
+
 ## Notes
 
 - `types.ts` is written by hand to match the schema. Change both together; the

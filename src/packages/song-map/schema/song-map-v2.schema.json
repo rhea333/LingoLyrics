@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rhea333/LingoLyrics/src/packages/song-map/schema/song-map-v2.schema.json",
+  "title": "LingoLyrics song map v2",
+  "description": "SRS-shaped lesson map in seconds. The v1 PoC map remains supported separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "metadata", "lines", "annotations"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^2\\.\\d+\\.\\d+$"
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/line"
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/annotation"
+      }
+    }
+  },
+  "$defs": {
+    "credit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin", "licenceType", "rightsHolder"],
+      "properties": {
+        "origin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "licenceType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rightsHolder": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "exportEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "creator", "mapVersion"],
+      "properties": {
+        "date": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mapVersion": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "artist",
+        "language",
+        "difficulty",
+        "explicit",
+        "audioPath",
+        "audioDuration",
+        "loudness",
+        "source",
+        "published",
+        "exports"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artist": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+        },
+        "difficulty": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explicit": {
+          "type": "boolean"
+        },
+        "audioPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audioDuration": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "loudness": {
+          "type": "number"
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["audio", "lyrics"],
+          "properties": {
+            "audio": {
+              "$ref": "#/$defs/credit"
+            },
+            "lyrics": {
+              "$ref": "#/$defs/credit"
+            }
+          }
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "exports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exportEntry"
+          }
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lineId", "startTime", "endTime", "rawText", "translatedText", "words"],
+      "properties": {
+        "lineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "startTime": {
+          "type": "number",
+          "minimum": 0
+        },
+        "endTime": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rawText": {
+          "type": "string",
+          "minLength": 1
+        },
+        "translatedText": {
+          "type": "string"
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/word"
+          }
+        }
+      }
+    },
+    "word": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "translation", "verified"],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reading": {
+          "type": "string"
+        },
+        "transliteration": {
+          "type": "string"
+        },
+        "translation": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "startTime": {
+          "type": "number",
+          "minimum": 0
+        },
+        "endTime": {
+          "type": "number",
+          "minimum": 0
+        },
+        "startOffset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endOffset": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "dependentRequired": {
+        "startTime": ["endTime"],
+        "endTime": ["startTime"],
+        "startOffset": ["endOffset"],
+        "endOffset": ["startOffset"]
+      }
+    },
+    "annotationTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lineId"],
+      "properties": {
+        "lineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "wordStart": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wordEnd": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "dependentRequired": {
+        "wordStart": ["wordEnd"],
+        "wordEnd": ["wordStart"]
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "translation", "note", "author", "reviewedBy"],
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/annotationTarget"
+        },
+        "translation": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "register": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewedBy": {
+          "description": "Empty while a draft awaits review. Publication requires a reviewer other than the author (IN5).",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

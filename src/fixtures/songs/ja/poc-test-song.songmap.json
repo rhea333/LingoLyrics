@@ -1,6 +1,6 @@
 {
   "$schema": "../../../packages/song-map/schema/song-map.schema.json",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "poc-test-song",
   "title": "PoC Japanese test song",
   "artist": "LingoLyrics team",

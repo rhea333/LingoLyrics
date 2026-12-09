@@ -17,12 +17,12 @@ if (result.ok) {
 }
 ```
 
-| Export                                              | Description                                                                                      |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `validateSongMap(data: unknown): ValidationResult`  | Checks the schema, then the rules below. Returns `{ ok: true, map }` or `{ ok: false, errors }`. |
-| `songMapSchema`                                     | The JSON Schema object, for editors or other validators.                                         |
-| `SongMap`, `Line`, `Word`, `RightsEntry`, `License` | TypeScript types matching the schema.                                                            |
-| `SongMapError`, `ValidationResult`                  | Validator result types. `path` is a JSON pointer such as `/lines/2/endMs`.                       |
+| Export                                                            | Description                                                                                      |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `validateSongMap(data: unknown): ValidationResult`                | Checks the schema, then the rules below. Returns `{ ok: true, map }` or `{ ok: false, errors }`. |
+| `songMapSchema`                                                   | The JSON Schema object, for editors or other validators.                                         |
+| `SongMap`, `Line`, `Word`, `Annotation`, `RightsEntry`, `License` | TypeScript types matching the schema.                                                            |
+| `SongMapError`, `ValidationResult`                                | Validator result types. `path` is a JSON pointer such as `/lines/2/endMs`.                       |
 
 ## Format (schema version 1.0.0)
 
@@ -39,9 +39,15 @@ The source of truth is [`schema/song-map.schema.json`](schema/song-map.schema.js
   has checked that it allows redistribution in this MIT repo.
 - `lines[]`: `{ id, startMs, endMs, text, translation?, words? }`, with times in
   whole milliseconds
-- `words[]` (optional): `{ start, end, surface, reading?, romaji?, gloss? }`, with
+- `words[]` (optional): `{ start, end, surface, reading?, romaji?, translation?, gloss? }`, with
   UTF-16 offsets into `text`. This is the R2 fallback: segmentation done in the
   editor and checked by the creator.
+- `annotations[]` (optional): `{ target: { lineId, wordRange? }, note, register?,
+author?, reviewedBy? }`. Targets refer to a line or UTF-16 offsets within that
+  line. Publishing requires every annotation to have an author and a different
+  reviewer.
+- `published` (optional): when true, the semantic validator rejects annotations
+  without a reviewer or with the same author and reviewer.
 
 Once the schema passes, the validator checks rules JSON Schema can't express.
 They run only on maps with the right shape, so a map with schema errors
@@ -53,6 +59,8 @@ Within each stage, every problem is reported, not just the first.
 - line ids are unique
 - word offsets fall inside the line, words don't overlap, and each `surface`
   equals `text.slice(start, end)`
+- annotation targets refer to an existing line and valid text offsets
+- published annotations have distinct, non-empty author and reviewer names
 
 ## Notes
 

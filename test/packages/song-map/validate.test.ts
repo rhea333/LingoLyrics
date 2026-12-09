@@ -51,6 +51,24 @@ describe('validateSongMap', () => {
     expect(validateSongMap(data)).toMatchObject({ ok: true });
   });
 
+  it('accepts word translations and annotations on lines or word ranges', () => {
+    const map = validMap();
+    map.lines[0]!.words![0]!.translation = 'cat';
+    map.annotations = [
+      {
+        target: { lineId: 'l1' },
+        note: 'A casual expression.',
+        author: 'Creator',
+        reviewedBy: 'Reviewer',
+      },
+      {
+        target: { lineId: 'l1', wordRange: { start: 0, end: 1 } },
+        note: '猫 means cat.',
+      },
+    ];
+    expect(validateSongMap(map).ok).toBe(true);
+  });
+
   describe('schema rules', () => {
     it('rejects non-objects', () => {
       expect(validateSongMap(null).ok).toBe(false);
@@ -140,6 +158,41 @@ describe('validateSongMap', () => {
       const map = validMap();
       map.lines[0]!.words![2]!.surface = '嫌い';
       expect(errorPaths(map)).toContain('/lines/0/words/2/surface');
+    });
+
+    describe('annotation and publication rules', () => {
+      it('rejects annotation targets for unknown lines', () => {
+        const map = validMap();
+        map.annotations = [{ target: { lineId: 'missing' }, note: 'Context' }];
+        expect(errorPaths(map)).toContain('/annotations/0/target/lineId');
+      });
+
+      it('rejects annotation ranges outside their target line', () => {
+        const map = validMap();
+        map.annotations = [
+          { target: { lineId: 'l1', wordRange: { start: 0, end: 20 } }, note: 'Context' },
+        ];
+        expect(errorPaths(map)).toContain('/annotations/0/target/wordRange');
+      });
+
+      it('allows an annotation without a reviewer on a draft', () => {
+        const map = validMap();
+        map.annotations = [{ target: { lineId: 'l1' }, note: 'Context', author: 'Creator' }];
+        expect(validateSongMap(map).ok).toBe(true);
+      });
+
+      it('requires a distinct reviewer before publication', () => {
+        const map = validMap();
+        map.published = true;
+        map.annotations = [{ target: { lineId: 'l1' }, note: 'Context', author: 'Creator' }];
+        expect(errorPaths(map)).toContain('/annotations/0/reviewedBy');
+
+        map.annotations[0]!.reviewedBy = ' creator ';
+        expect(errorPaths(map)).toContain('/annotations/0/reviewedBy');
+
+        map.annotations[0]!.reviewedBy = 'Independent reviewer';
+        expect(validateSongMap(map).ok).toBe(true);
+      });
     });
 
     it('rejects offsets past the end of the line', () => {

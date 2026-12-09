@@ -69,6 +69,17 @@
       "items": {
         "$ref": "#/$defs/line"
       }
+    },
+    "annotations": {
+      "description": "Optional contextual notes attached to a line or UTF-16 word range.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/annotation"
+      }
+    },
+    "published": {
+      "description": "Whether the creator has marked this map ready for learners.",
+      "type": "boolean"
     }
   },
   "$defs": {
@@ -145,7 +156,60 @@
         "romaji": {
           "type": "string"
         },
+        "translation": {
+          "type": "string"
+        },
         "gloss": {
+          "type": "string"
+        }
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "note"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lineId"],
+          "properties": {
+            "lineId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "wordRange": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["start", "end"],
+              "properties": {
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "register": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "reviewedBy": {
           "type": "string"
         }
       }

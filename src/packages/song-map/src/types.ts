@@ -19,7 +19,22 @@ export interface Word {
   surface: string;
   reading?: string;
   romaji?: string;
+  translation?: string;
   gloss?: string;
+}
+
+/** contextual explanation attached to a whole line or a word range */
+export interface Annotation {
+  id?: string;
+  target: {
+    lineId: string;
+    /** UTF-16 offsets into the target line */
+    wordRange?: { start: number; end: number };
+  };
+  note: string;
+  register?: string;
+  author?: string;
+  reviewedBy?: string;
 }
 
 /** one timed lyric line */
@@ -43,4 +58,6 @@ export interface SongMap {
   audio: { file: string; durationMs: number };
   rights: { lyrics: RightsEntry; audio: RightsEntry };
   lines: Line[];
+  annotations?: Annotation[];
+  published?: boolean;
 }

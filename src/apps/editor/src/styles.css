@@ -1,0 +1,447 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  color: #202638;
+  background: #f6f7fb;
+  font-family: 'DM Sans', 'Yu Gothic UI', 'Meiryo', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: radial-gradient(ellipse at 2% 0%, rgb(226 233 255 / 62%), transparent 32rem), #f6f7fb;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 48px 0 72px;
+}
+
+.topbar,
+.top-actions,
+.section-heading,
+.map-summary,
+.line-heading,
+.annotation-card-heading,
+.editor-footer,
+.footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar {
+  align-items: flex-start;
+  margin-bottom: 30px;
+}
+
+.top-actions,
+.footer-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Manrope, 'Yu Gothic UI', sans-serif;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.055em;
+}
+
+h2 {
+  margin-bottom: 8px;
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.subtitle,
+.section-heading > p,
+.map-summary > div > p:last-child,
+.editor-footer > div > p:last-child {
+  margin-bottom: 0;
+  color: #687087;
+}
+
+.eyebrow {
+  margin-bottom: 7px;
+  color: #6a6f9c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 16px rgb(34 43 75 / 10%);
+}
+
+.button.primary {
+  color: white;
+  background: #4a53a5;
+}
+
+.button.publish {
+  color: white;
+  background: #19774c;
+}
+
+.button.secondary {
+  border-color: #d9deeb;
+  color: #333b59;
+  background: white;
+}
+
+.file-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.file-button input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.notice {
+  border: 1px solid #dce5f5;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #36466b;
+  background: #f0f5ff;
+}
+
+.error-notice {
+  border-color: #f0c5c5;
+  color: #8c2525;
+  background: #fff3f3;
+}
+
+.validation-errors {
+  margin: 14px 0;
+  border: 1px solid #f0c5c5;
+  border-radius: 12px;
+  padding: 18px 22px;
+  color: #7d2424;
+  background: #fffafa;
+}
+
+.validation-errors h2 {
+  font-size: 1rem;
+}
+
+.validation-errors li + li {
+  margin-top: 5px;
+}
+
+.empty-state {
+  margin-top: 70px;
+  border: 1px dashed #c9cfe0;
+  border-radius: 18px;
+  padding: 56px 24px;
+  text-align: center;
+  background: rgb(255 255 255 / 75%);
+}
+
+.empty-state p {
+  color: #687087;
+}
+
+.map-summary,
+.editor-section,
+.editor-footer {
+  margin-top: 22px;
+  border: 1px solid #e1e4ee;
+  border-radius: 16px;
+  padding: 24px;
+  background: rgb(255 255 255 / 88%);
+  box-shadow: 0 10px 28px rgb(44 50 80 / 4%);
+}
+
+.map-summary h2 {
+  font-size: 1.5rem;
+}
+
+.status {
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: #75551b;
+  background: #fff2d6;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status.published {
+  color: #16623f;
+  background: #e2f6ec;
+}
+
+.section-heading {
+  align-items: flex-end;
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.section-heading > p {
+  max-width: 390px;
+  text-align: right;
+}
+
+.line-list,
+.annotation-list {
+  display: grid;
+  gap: 14px;
+}
+
+.line-card,
+.annotation-card {
+  border: 1px solid #e4e6ee;
+  border-radius: 13px;
+  padding: 18px;
+  background: #fff;
+}
+
+.line-heading {
+  justify-content: flex-start;
+}
+
+.line-heading .eyebrow {
+  margin: 0;
+}
+
+.timestamp {
+  color: #8a90a1;
+  font-size: 0.78rem;
+}
+
+.lyric {
+  margin: 14px 0 18px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  color: #424a60;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  border: 1px solid #d8dce7;
+  border-radius: 8px;
+  padding: 10px 11px;
+  color: #202638;
+  background: white;
+  font-weight: 400;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: #6871c1;
+  outline: 3px solid rgb(104 113 193 / 15%);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.word-section {
+  margin-top: 20px;
+  border-top: 1px solid #edf0f5;
+  padding-top: 18px;
+}
+
+.word-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.word-field {
+  grid-template-columns: minmax(55px, auto) 1fr;
+  align-items: center;
+}
+
+.add-word {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr) auto auto;
+  align-items: end;
+  gap: 10px;
+  margin-top: 16px;
+  border-radius: 10px;
+  padding: 14px;
+  background: #f7f8fc;
+}
+
+.occurrence-field {
+  min-width: 150px;
+}
+
+.muted {
+  margin-bottom: 8px;
+  color: #737b8f;
+  font-size: 0.9rem;
+}
+
+.error {
+  margin: 10px 0 0;
+  color: #a32626;
+  font-size: 0.85rem;
+}
+
+.annotation-form {
+  display: grid;
+  gap: 14px;
+  border: 1px solid #e4e6ee;
+  border-radius: 13px;
+  padding: 18px;
+  background: #fbfbfd;
+}
+
+.annotation-form > .button {
+  justify-self: start;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.annotation-list {
+  margin-top: 16px;
+}
+
+.annotation-card {
+  display: grid;
+  gap: 14px;
+}
+
+.annotation-card-heading strong {
+  color: #424a60;
+}
+
+.text-button {
+  border: 0;
+  padding: 4px;
+  background: transparent;
+  font-weight: 700;
+}
+
+.danger-text {
+  color: #a32626;
+}
+
+.editor-footer {
+  align-items: center;
+}
+
+.editor-footer > div > p:last-child {
+  max-width: 430px;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 24px, 600px);
+    padding-top: 26px;
+  }
+
+  .topbar,
+  .section-heading,
+  .editor-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .top-actions,
+  .footer-actions {
+    justify-content: flex-start;
+  }
+
+  .section-heading > p {
+    text-align: left;
+  }
+
+  .map-summary,
+  .editor-section,
+  .editor-footer {
+    padding: 18px;
+  }
+
+  .add-word,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .add-word > .button {
+    justify-self: start;
+  }
+}

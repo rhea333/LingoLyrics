@@ -70,6 +70,46 @@ function checkSemantics(map: SongMap): SongMapError[] {
     });
   });
 
+  const linesById = new Map(map.lines.map((line) => [line.id, line]));
+  map.annotations?.forEach((annotation, i) => {
+    const at = `/annotations/${i}`;
+    const line = linesById.get(annotation.target.lineId);
+    if (!line) {
+      errors.push({
+        path: `${at}/target/lineId`,
+        message: `line ${annotation.target.lineId} not found`,
+      });
+      return;
+    }
+
+    const range = annotation.target.wordRange;
+    if (range && (range.end <= range.start || range.end > line.text.length)) {
+      errors.push({
+        path: `${at}/target/wordRange`,
+        message: 'word range outside the line text',
+      });
+    }
+
+    if (map.published) {
+      const author = annotation.author?.trim();
+      const reviewer = annotation.reviewedBy?.trim();
+      if (!author) {
+        errors.push({ path: `${at}/author`, message: 'published annotation needs an author' });
+      }
+      if (!reviewer) {
+        errors.push({
+          path: `${at}/reviewedBy`,
+          message: 'published annotation needs a reviewer',
+        });
+      } else if (author?.toLocaleLowerCase() === reviewer.toLocaleLowerCase()) {
+        errors.push({
+          path: `${at}/reviewedBy`,
+          message: 'author and reviewer must be different',
+        });
+      }
+    }
+  });
+
   return errors;
 }
 

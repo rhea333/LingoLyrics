@@ -21,6 +21,7 @@ uses a small native Android bridge for AnkiDroid's content-provider API.
 | `packages/sync/`     | Maps a playback position to the active line, and analyzes timing logs (R1).                 | done                 |
 | `packages/anki/`     | Minimal AnkiConnect client that creates a deck and sends one vocabulary note (R3).          | done                 |
 | `apps/learner/`      | Expo app with one bare-bones demo screen per risk.                                          | ready for phone test |
+| `apps/editor/`       | Browser editor for line/word translations and contextual annotations.                       | content editing      |
 | `fixtures/songs/`    | The 20-line Japanese test song map and generated timing audio.                              | done                 |
 | `fixtures/gold/`     | Draft gold segmentation for the 20 R2 test lines.                                           | needs team review    |
 | `scripts/`           | Command-line tools: map validation and the PoC measurement scripts.                         |                      |
@@ -53,6 +54,8 @@ Run from `src/`:
 | `npm run gen:audio`               | Generates the test song WAV (tones plus a click per line) from the song map  |
 | `npm run poc:r1 -- <log.json>`    | R1: scores a timing log from the phone, prints PASS / FAIL / NOT FINAL       |
 | `npm run poc:r2 [-- gold.json]`   | R2: scores segmentation against the gold set, prints PASS / FAIL / NOT FINAL |
+| `npm run editor:dev`              | Starts the browser-based song-map content editor                             |
+| `npm run editor:build`            | Type-checks and builds the browser editor                                    |
 | `npm run docs:api`                | TypeDoc API docs into `docs-api/`                                            |
 
 CI (`.github/workflows/code-ci.yml`) runs lint, format check, type-check, Jest
@@ -85,3 +88,7 @@ FAIL, or `2` when the result can't be final yet (placeholder or unverified data)
   its translation, and save to AnkiDroid on the phone. The native bridge checks
   permission and verifies the stored fields and deck. An optional desktop
   AnkiConnect path is also retained. See `apps/learner/README.md` for setup.
+- The creator editor opens a `.songmap.json` file or the bundled example,
+  edits line/word translations and contextual annotations, saves drafts in
+  browser storage, and downloads the updated map. Publication is blocked until
+  each annotation has an author and a different reviewer.

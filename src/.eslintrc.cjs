@@ -70,6 +70,31 @@ module.exports = {
       rules: { 'max-classes-per-file': 'off' },
     },
     {
+      // browser-based creator editor
+      files: ['apps/editor/**/*.ts', 'apps/editor/**/*.tsx'],
+      parserOptions: {
+        project: './apps/editor/tsconfig.json',
+        tsconfigRootDir: __dirname,
+      },
+      extends: ['airbnb', 'airbnb/hooks', 'airbnb-typescript', 'prettier'],
+      settings: {
+        'import/resolver': {
+          typescript: { project: `${__dirname}/apps/editor/tsconfig.json` },
+        },
+      },
+      rules: {
+        'react/react-in-jsx-scope': 'off',
+        'react/require-default-props': 'off',
+        'import/prefer-default-export': 'off',
+        'import/no-relative-packages': 'off',
+        'jsx-a11y/label-has-associated-control': ['error', { assert: 'nesting' }],
+        'import/no-extraneous-dependencies': [
+          'error',
+          { packageDir: [`${__dirname}/apps/editor`, __dirname] },
+        ],
+      },
+    },
+    {
       // scripts are cli tools, printing is the point
       files: ['scripts/**/*.ts'],
       rules: {

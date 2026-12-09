@@ -70,6 +70,29 @@ function checkSemantics(map: SongMap): SongMapError[] {
     });
   });
 
+  const linesById = new Map(map.lines.map((line) => [line.id, line]));
+  map.annotations?.forEach((annotation, i) => {
+    const at = `/annotations/${i}/target`;
+    const line = linesById.get(annotation.target.lineId);
+    if (!line) {
+      errors.push({ path: `${at}/lineId`, message: `line ${annotation.target.lineId} not found` });
+      return;
+    }
+
+    const range = annotation.target.wordRange;
+    if (range && (range.end <= range.start || range.end > line.text.length)) {
+      errors.push({ path: `${at}/wordRange`, message: 'word range outside the line text' });
+      return;
+    }
+    if (
+      range &&
+      line.words &&
+      !line.words.some((word) => word.start === range.start && word.end === range.end)
+    ) {
+      errors.push({ path: `${at}/wordRange`, message: 'word range does not match a mapped word' });
+    }
+  });
+
   return errors;
 }
 

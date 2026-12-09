@@ -46,6 +46,26 @@ describe('validateSongMap', () => {
     if (result.ok) expect(result.map.lines).toHaveLength(2);
   });
 
+  it('accepts word translations and line or word annotations', () => {
+    const map = validMap();
+    map.lines[0]!.words![0]!.translation = 'cat';
+    map.annotations = [
+      {
+        target: { lineId: 'l1' },
+        note: 'This line uses a casual expression.',
+        author: 'A',
+        reviewedBy: 'B',
+      },
+      {
+        target: { lineId: 'l1', wordRange: { start: 0, end: 1 } },
+        note: '猫 is the word for cat.',
+        author: 'A',
+        reviewedBy: 'B',
+      },
+    ];
+    expect(validateSongMap(map).ok).toBe(true);
+  });
+
   it('accepts the poc fixture', () => {
     const data: unknown = JSON.parse(readFileSync(fixture, 'utf8'));
     expect(validateSongMap(data)).toMatchObject({ ok: true });
@@ -152,6 +172,47 @@ describe('validateSongMap', () => {
       const map = validMap();
       map.lines[0]!.words![1] = { start: 0, end: 2, surface: '猫が' };
       expect(errorPaths(map)).toContain('/lines/0/words/1');
+    });
+  });
+
+  describe('annotation rules', () => {
+    it('rejects annotations for unknown lines', () => {
+      const map = validMap();
+      map.annotations = [
+        {
+          target: { lineId: 'missing' },
+          note: 'Context',
+          author: 'A',
+          reviewedBy: 'B',
+        },
+      ];
+      expect(errorPaths(map)).toContain('/annotations/0/target/lineId');
+    });
+
+    it('rejects word ranges outside the target line', () => {
+      const map = validMap();
+      map.annotations = [
+        {
+          target: { lineId: 'l1', wordRange: { start: 0, end: 20 } },
+          note: 'Context',
+          author: 'A',
+          reviewedBy: 'B',
+        },
+      ];
+      expect(errorPaths(map)).toContain('/annotations/0/target/wordRange');
+    });
+
+    it('rejects word ranges that do not match a mapped word', () => {
+      const map = validMap();
+      map.annotations = [
+        {
+          target: { lineId: 'l1', wordRange: { start: 0, end: 2 } },
+          note: 'Context',
+          author: 'A',
+          reviewedBy: 'B',
+        },
+      ];
+      expect(errorPaths(map)).toContain('/annotations/0/target/wordRange');
     });
   });
 

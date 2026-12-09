@@ -53,7 +53,13 @@ Go back and open it again for the **warm** time, when the dictionary is
 already loaded. Each run is also printed to the Metro console as
 `R2_LESSON_READY {...}`.
 
-Tap a word to see its reading, romaji and dictionary form.
+Tap a word to see its reading, romaji, dictionary form, and available
+translation and contextual notes. Tap **Line details** to inspect a whole line.
+
+Selections do not pause or control playback. They print an
+`FR7_DETAIL_RESPONSE` record to the Metro console; `pass` is true when the
+details render within the SRS limit of 500 ms. Use a lesson map with
+translations and annotations to verify the displayed content.
 
 The checked segmentation file is `fixtures/gold/ja-20-lines.json`. It is still
 marked `draft`; the R2 accuracy result is not final until the team checks it and

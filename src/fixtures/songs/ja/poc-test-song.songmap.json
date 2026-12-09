@@ -1,6 +1,6 @@
 {
   "$schema": "../../../packages/song-map/schema/song-map.schema.json",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "poc-test-song",
   "title": "PoC Japanese test song",
   "artist": "LingoLyrics team",
@@ -24,7 +24,11 @@
       "id": "l01",
       "startMs": 2000,
       "endMs": 5800,
-      "text": "今日は雨が降っている"
+      "text": "今日は雨が降っている",
+      "translation": "It's raining today.",
+      "words": [
+        { "start": 0, "end": 2, "surface": "今日", "translation": "today" }
+      ]
     },
     {
       "id": "l02",
@@ -140,5 +144,19 @@
       "endMs": 81800,
       "text": "またここで会おうね"
     }
+  ],
+  "annotations": [
+  {
+    "target": { "lineId": "l01" },
+    "note": "This line describes rainy weather.",
+    "author": "Test",
+    "reviewedBy": "Reviewer"
+  },
+  {
+    "target": { "lineId": "l01", "wordRange": { "start": 0, "end": 2 } },
+    "note": "今日 means today.",
+    "author": "Test",
+    "reviewedBy": "Reviewer"
+  }
   ]
 }
